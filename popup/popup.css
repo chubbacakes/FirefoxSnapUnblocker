@@ -1,0 +1,91 @@
+:root {
+  color-scheme: light;
+  --base: #f6f7fb;
+  --surface: #ffffff;
+  --ink: #1b2333;
+  --muted: #5b6577;
+  --line: #dfe3ec;
+  --accent: #3b5bdb;
+  --accent-ink: #ffffff;
+  --ok: #2b8a3e;
+  --bad: #c92a2a;
+  --wait: #a1a9b8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --base: #161a23;
+    --surface: #1f2430;
+    --ink: #e6e9f0;
+    --muted: #9aa3b5;
+    --line: #2e3545;
+    --accent: #7c93f0;
+    --accent-ink: #10131a;
+    --ok: #51cf66;
+    --bad: #ff6b6b;
+    --wait: #5d6678;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 300px;
+  margin: 0;
+  padding: 16px;
+  background: var(--base);
+  color: var(--ink);
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+}
+
+header { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+h1 { font-size: 15px; font-weight: 650; margin: 0; }
+h2 { font-size: 12px; font-weight: 600; margin: 0 0 8px; color: var(--muted); }
+p { margin: 0; }
+.muted { color: var(--muted); font-size: 12px; }
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+ul { list-style: none; margin: 0 0 8px; padding: 0; }
+li { display: flex; gap: 8px; align-items: center; padding: 3px 0; }
+
+.mark {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--wait);
+  color: var(--surface);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+li.ok .mark { background: var(--ok); }
+li.ok .mark::before { content: "✓"; }
+li.bad .mark { background: var(--bad); }
+li.bad .mark::before { content: "✕"; }
+
+#not-snap { margin-bottom: 12px; }
+
+button {
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.08); }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button:disabled { opacity: 0.6; cursor: default; }
+
+.foot { margin-top: 10px; }

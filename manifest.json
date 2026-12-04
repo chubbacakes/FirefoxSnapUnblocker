@@ -1,0 +1,59 @@
+{
+  "manifest_version": 2,
+  "name": "Snap Web Unblocker",
+  "version": "1.0.0",
+  "description": "Makes Snapchat Web load in Firefox by presenting Firefox as Chrome on Snapchat's sites only.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "webNavigation",
+    "browsingData",
+    "*://*.snapchat.com/*",
+    "*://*.sc-cdn.net/*",
+    "*://*.sc-static.net/*"
+  ],
+  "background": {
+    "scripts": [
+      "profile.js",
+      "background.js"
+    ],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.snapchat.com/*"
+      ],
+      "js": [
+        "profile.js",
+        "spoof.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "48": "icons/icon.svg",
+      "96": "icons/icon.svg"
+    },
+    "default_title": "Snap Web Unblocker"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{51294de0-c2a6-4475-88c0-18e5fc114d8b}",
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}
